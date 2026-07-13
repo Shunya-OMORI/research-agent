@@ -1,0 +1,125 @@
+# ============================================================
+# research-agent 設定ファイル
+# ============================================================
+
+llm:
+  # 生成に使うモデル(Gemini 3.5 Flash を想定)
+  model: gemini-3.5-flash
+  # 敵対的審査・物理検査に使うモデル。生成モデルと別にすることで
+  # 自己採点バイアス(self-enhancement)を打ち消す。
+  adversary_model: gemini-2.5-flash
+  # 埋め込みモデル(新規性スコア計算用)
+  embedding_model: gemini-embedding-001
+  # 1分あたりの最大リクエスト数。全サブエージェント呼び出しが
+  # この共有レートリミッタを通る(429対策の主防壁)。
+  requests_per_minute: 8
+  # 429 / 一時エラー時の再試行
+  max_retries: 5
+  retry_base_wait_sec: 20
+  # 応答の出力上限。深化ループ(反論・修正)は項目が多く長文になるうえ、
+  # Gemini 3.x は思考(thinking)トークンもこの枠を消費するため、既定値の
+  # ままだと JSON が途中で切れる。余裕を持って大きく取る。
+  max_output_tokens: 32768
+  temperature_generate: 1.0   # 発想系エージェント(高温で多様性)
+  temperature_evaluate: 0.2   # 評価系エージェント(低温で安定)
+
+search:
+  # 1サイクルあたりの新規アイディア生成数
+  ideas_per_cycle: 3
+  # MAP-Elites アーカイブの新規性ビン数
+  novelty_bins: 5
+  # 収束判定: ベストスコアの改善がこの値未満のサイクルが
+  # patience 回続いたら「改善の余地なし」とみなして終了
+  convergence_eps: 0.01
+  patience: 4
+  # 安全弁(無限ループ防止)。長時間実行(24h超)を許容するため大きめ。
+  max_cycles: 200
+  # 何サイクルごとに「相性の良いエリート同士の融合(synergy)」を試みるか
+  synergy_interval: 4
+  # シミュレーションで実現可能性を検証する上位アイディア数/サイクル
+  simulate_top_k: 1
+  # 深化ループ: 上位案に対して「敵対的審査 → 物理検査 → 反論・修正」を
+  # 何ラウンド回すか。幅(多数の案)ではなく深さ(一案を掘る)を担う。
+  # トップジャーナル級の着眼点は一点を深く掘った先に現れるため。
+  deepen_top_k: 1
+  deepen_rounds: 2
+
+# 外部文献グラウンディング(実在の論文・特許を新規性の参照集合に据える)
+literature:
+  enabled: true
+  # OpenAlex の polite pool 用。自分のメールアドレスを入れると優先される。
+  email: shunya.omori.g@gmail.com
+  # 1クエリあたりの取得件数
+  max_results: 8
+  # セットアップ時にテーマから引く検索クエリ数
+  theme_queries: 5
+  # アイディア個別の先行技術検索を行う上位件数/サイクル(API コスト管理)
+  per_idea_top_k: 1
+  idea_queries: 3
+  # 検索結果のうち、埋め込み関連度で上位何件を採用するか。
+  # 特許検索は再現率優先で広く引くため無関係な文献が混入する
+  # (例: "pet" が PET 樹脂の特許を拾う)。ここで足切りする。
+  keep_relevant: 15
+  # 特許検索。日本(JP)を含む100以上の特許庁を横断する EPO OPS が主経路。
+  #   EPO OPS : https://developers.epo.org/user/register で無料登録(本人確認不要)
+  #             → .env に EPO_OPS_KEY / EPO_OPS_SECRET
+  #   USPTO ODP(任意・米国のみ): .env に USPTO_API_KEY
+  # いずれのキーもない場合は論文(OpenAlex/arXiv)のみで判定する。
+  enable_patents: true
+  # 国指定なしの検索は出願件数の多い国(実測では中国が15件中14件)に押し流され、
+  # 日本の先行技術が埋もれる。ここに挙げた国は全世界検索とは別に必ず引く。
+  # 米国は国指定なしでも十分ヒットするため、別枠は日本のみとする
+  # (EPO は連続アクセスを RobotDetected で弾くので、要求数は抑える)。
+  epo_priority_countries: ["JP"]
+
+simulation:
+  timeout_sec: 180
+  python_executable: python
+
+evaluation:
+  # 複合スコアの初期重み。ML ランカー有効時は評価履歴から再学習される。
+  # トップジャーナルのイントロ評価基準 + 米国特許審査基準(35 U.S.C.)に基づく。
+  # 新規性と「時代・生活を良い方向に変える力(significance)」を最重視する。
+  weights:
+    gap_clarity: 0.05        # 研究ギャップの明確さ(トップ誌イントロ基準)
+    significance: 0.25       # 社会・生活への変革力(最重要軸)
+    novelty: 0.20            # 新規性(§102)(最重要軸)
+    non_obviousness: 0.15    # 非自明性(§103, KSR基準)
+    utility_feasibility: 0.15 # 有用性(§101)+実装可能性
+    enablement: 0.10         # 実施可能要件(§112)
+    verifiability: 0.10      # 実験・シミュレーションでの検証可能性
+  # 埋め込み新規性(実在の先行技術からの距離)の加算係数
+  embedding_novelty_weight: 0.15
+  # シミュレーション成功ボーナス
+  simulation_bonus: 0.05
+  # 報酬ハッキング対策のペナルティ群。
+  # これらを入れるとスコアは全体に下がるが、その下がった後の値が初めて
+  # 意味を持つ(閉じた系の自己申告ではなく、外部検証を経た値になる)。
+  penalties:
+    # 審査員の novelty 主張と、実在先行技術からの実測距離との乖離。
+    # 「新規と自称しているが実は既知に近い」案を機械的に減点する。
+    novelty_divergence: 0.30
+    # 流行技術用語の連結で新規性を偽装している(独立審査の判定)
+    buzzword: 0.20
+    # 物理量のオーダーが成立しない(Fermi 推定による検査)
+    physics_implausible: 0.25
+    # 独立審査による棄却
+    adversary_reject: 0.15
+    # 未検証割引: 独立審査(敵対的レビュー+物理検査)を受けていない案に課す。
+    # 審査はコスト上、上位案にしか課せないため、これがないと「審査を免れた案」が
+    # 楽観スコアのままアーカイブ上位に居座り、外部検証層が骨抜きになる
+    # (実測でそうなった)。検証されていない主張は割り引く、という原則。
+    unverified: 0.25
+  # ML ランカー(scikit-learn)を使うか。無効/未導入時は上記固定重み。
+  use_ml_ranker: true
+  # ランカー再学習の間隔(サイクル数)
+  ranker_retrain_interval: 3
+
+knowledge:
+  # ローカルベクトル DB(実行横断で知識を蓄積する永続ストア)
+  vectordb_path: data/vectordb/knowledge.db
+
+output:
+  # 論文イントロの言語 (ja / en)
+  language: ja
+  runs_dir: runs

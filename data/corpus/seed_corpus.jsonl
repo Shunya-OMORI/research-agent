@@ -1,0 +1,26 @@
+{"id": "transformer2017", "type": "paper", "venue": "NeurIPS", "year": 2017, "title": "Attention Is All You Need", "summary": "自己注意機構のみで系列変換を行う Transformer を提案し、再帰・畳み込みを排して並列学習と長距離依存の捕捉を両立した。"}
+{"id": "gpt3_2020", "type": "paper", "venue": "NeurIPS", "year": 2020, "title": "Language Models are Few-Shot Learners", "summary": "大規模言語モデルのスケーリングにより、勾配更新なしの文脈内学習(few-shot)で多様なタスクを解けることを示した。"}
+{"id": "react2023", "type": "paper", "venue": "ICLR", "year": 2023, "title": "ReAct: Synergizing Reasoning and Acting in Language Models", "summary": "推論の思考連鎖と外部環境への行動を交互に生成させることで、LLM エージェントのタスク遂行能力を向上させた。"}
+{"id": "rag2020", "type": "paper", "venue": "NeurIPS", "year": 2020, "title": "Retrieval-Augmented Generation", "summary": "外部知識ベースからの検索結果を条件として生成を行い、知識集約タスクの事実性を改善する RAG を提案した。"}
+{"id": "rlhf2022", "type": "paper", "venue": "NeurIPS", "year": 2022, "title": "Training language models to follow instructions with human feedback", "summary": "人間のフィードバックによる強化学習(RLHF)で言語モデルを指示追従に整合させる手法を確立した。"}
+{"id": "alphafold2021", "type": "paper", "venue": "Nature", "year": 2021, "title": "Highly accurate protein structure prediction with AlphaFold", "summary": "注意機構と等変構造モジュールによりアミノ酸配列からタンパク質立体構造を原子精度で予測した。"}
+{"id": "funsearch2024", "type": "paper", "venue": "Nature", "year": 2024, "title": "Mathematical discoveries from program search with large language models", "summary": "LLM によるプログラム変異と自動評価器を組み合わせた進化探索 FunSearch により、組合せ論の未解決問題で人間を超える構成を発見した。"}
+{"id": "aiscientist2024", "type": "paper", "venue": "arXiv", "year": 2024, "title": "The AI Scientist", "summary": "アイディア生成・実験実行・論文執筆・自動査読までの研究サイクル全体を LLM エージェントで自動化するフレームワークを提案した。"}
+{"id": "mapelites2015", "type": "paper", "venue": "arXiv", "year": 2015, "title": "Illuminating search spaces by mapping elites", "summary": "行動記述子空間のグリッド各セルで最良個体を保持する Quality-Diversity 探索 MAP-Elites を提案し、多様で高品質な解集合を得た。"}
+{"id": "memristor2008", "type": "paper", "venue": "Nature", "year": 2008, "title": "The missing memristor found", "summary": "TiO2 薄膜デバイスで抵抗変化型メモリスタの実在を示し、不揮発メモリとニューロモルフィック計算の基盤を築いた。"}
+{"id": "loihi2018", "type": "paper", "venue": "IEEE Micro", "year": 2018, "title": "Loihi: A Neuromorphic Manycore Processor", "summary": "スパイキングニューラルネットワークをオンチップ学習付きで実行する非同期ニューロモルフィックプロセッサを開発した。"}
+{"id": "photonic_nn2017", "type": "paper", "venue": "Nature Photonics", "year": 2017, "title": "Deep learning with coherent nanophotonic circuits", "summary": "マッハツェンダー干渉計アレイによる光学的行列演算で、低遅延・低消費電力のニューラルネット推論を実証した。"}
+{"id": "backscatter2013", "type": "paper", "venue": "SIGCOMM", "year": 2013, "title": "Ambient Backscatter", "summary": "既存の環境電波を反射変調することで、電池なしデバイス同士の無線通信を実現した。"}
+{"id": "softrobot2016", "type": "paper", "venue": "Nature", "year": 2016, "title": "An integrated design and fabrication strategy for entirely soft, autonomous robots", "summary": "化学燃料とマイクロ流体ロジックで駆動する完全ソフトな自律ロボット(Octobot)を実現した。"}
+{"id": "eskin2016", "type": "paper", "venue": "Nature Materials", "year": 2016, "title": "Pursuing prosthetic electronic skin", "summary": "圧力・温度・歪みを検知する柔軟な電子皮膚により、義肢やロボットへの触覚付与を目指す材料・デバイス群を総説した。"}
+{"id": "federated2017", "type": "paper", "venue": "AISTATS", "year": 2017, "title": "Communication-Efficient Learning of Deep Networks from Decentralized Data", "summary": "端末上のデータを集約せず勾配平均で共同学習する連合学習(Federated Learning)を提案した。"}
+{"id": "wearable_dog2015", "type": "paper", "venue": "ACM ISWC", "year": 2015, "title": "Canine-centered computing / dog activity recognition", "summary": "首輪型加速度センサで犬の行動(歩行・摂食・掻き)を機械学習で認識し、健康モニタリングへ応用した。"}
+{"id": "patent_smartcollar", "type": "patent", "venue": "USPTO", "year": 2021, "title": "US Patent: Pet activity and health monitoring collar", "summary": "加速度・GPS・生体センサを備えた首輪でペットの活動量と健康指標を推定しスマートフォンへ通知するシステム。"}
+{"id": "patent_petcam", "type": "patent", "venue": "USPTO", "year": 2020, "title": "US Patent: Interactive pet camera with treat dispenser", "summary": "カメラ・双方向音声・おやつ射出機構を備え、飼い主が遠隔からペットと交流できる据置デバイス。"}
+{"id": "patent_bark_translate", "type": "patent", "venue": "USPTO", "year": 2022, "title": "US Patent: Animal vocalization classification device", "summary": "犬の鳴き声を機械学習で分類し、感情状態の推定ラベルを飼い主端末に提示するシステム。"}
+{"id": "patent_neural_if", "type": "patent", "venue": "USPTO", "year": 2023, "title": "US Patent: High-bandwidth brain-machine interface with flexible electrode threads", "summary": "柔軟な電極スレッドとロボット植込みによる高チャネル密度の脳信号記録・刺激システム。"}
+{"id": "patent_energy_harvest", "type": "patent", "venue": "USPTO", "year": 2021, "title": "US Patent: Kinetic energy harvesting for wearable devices", "summary": "圧電・電磁誘導で装着者の運動エネルギーを回収しウェアラブル機器へ給電する電源システム。"}
+{"id": "diffusion2020", "type": "paper", "venue": "NeurIPS", "year": 2020, "title": "Denoising Diffusion Probabilistic Models", "summary": "ノイズ除去過程の学習による生成モデル(拡散モデル)で高品質な画像生成を実現した。"}
+{"id": "clip2021", "type": "paper", "venue": "ICML", "year": 2021, "title": "Learning Transferable Visual Models From Natural Language Supervision", "summary": "画像とテキストの対照学習(CLIP)により、ゼロショットで多様な視覚タスクへ転移可能な表現を獲得した。"}
+{"id": "voyager2023", "type": "paper", "venue": "arXiv", "year": 2023, "title": "Voyager: An Open-Ended Embodied Agent with LLMs", "summary": "スキルライブラリと自動カリキュラムを持つ LLM エージェントが、オープンワールド環境で継続的にスキルを獲得することを示した。"}
+{"id": "digital_twin2019", "type": "paper", "venue": "IEEE Access", "year": 2019, "title": "Digital Twin in Industry: State-of-the-Art", "summary": "物理システムの高忠実仮想レプリカ(デジタルツイン)を用いた監視・予測・最適化の産業応用を体系化した。"}
